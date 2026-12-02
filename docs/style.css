@@ -1,0 +1,125 @@
+:root {
+  --bg: #f7f6f3;
+  --panel: #ffffff;
+  --text: #1d1d1b;
+  --muted: #6b6a64;
+  --line: #dcdad3;
+  --accent: #1f6f8b;
+  --accent-text: #ffffff;
+  --part: #1f6f8b;
+  --part-fill: rgba(31, 111, 139, 0.18);
+  --rim: rgba(120, 120, 110, 0.22);
+  --rim-line: #9a988f;
+  --dim: #b5512b;
+  --error: #b3261e;
+  --error-bg: #fbeae8;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161718;
+    --panel: #1f2123;
+    --text: #e8e6e1;
+    --muted: #9c9a94;
+    --line: #36383b;
+    --accent: #5fb3cf;
+    --accent-text: #0c1a20;
+    --part: #6cc0dc;
+    --part-fill: rgba(108, 192, 220, 0.18);
+    --rim: rgba(180, 180, 170, 0.16);
+    --rim-line: #7d7b75;
+    --dim: #e8875f;
+    --error: #ff8a80;
+    --error-bg: #3a1f1d;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161718;
+  --panel: #1f2123;
+  --text: #e8e6e1;
+  --muted: #9c9a94;
+  --line: #36383b;
+  --accent: #5fb3cf;
+  --accent-text: #0c1a20;
+  --part: #6cc0dc;
+  --part-fill: rgba(108, 192, 220, 0.18);
+  --rim: rgba(180, 180, 170, 0.16);
+  --rim-line: #7d7b75;
+  --dim: #e8875f;
+  --error: #ff8a80;
+  --error-bg: #3a1f1d;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+header, main, footer { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+header { padding-top: 28px; }
+h1 { font-size: 1.6rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+header p, footer p { color: var(--muted); margin: 0 0 20px; max-width: 70ch; }
+footer { padding-bottom: 32px; font-size: 0.9rem; }
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  main { grid-template-columns: minmax(0, 1fr); }
+}
+
+.preview, .controls {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px;
+}
+.preview { position: sticky; top: 16px; }
+@media (max-width: 760px) { .preview { position: static; } }
+svg { display: block; width: 100%; height: auto; max-height: 70vh; }
+#shape { fill: var(--part-fill); stroke: var(--part); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#rim rect { fill: var(--rim); stroke: var(--rim-line); stroke-dasharray: 4 3; stroke-width: 1; vector-effect: non-scaling-stroke; }
+#rim text, #dims text { fill: var(--muted); font-size: 1.7px; }
+#dims line { stroke: var(--dim); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#dims text { fill: var(--dim); }
+.stats { color: var(--muted); font-size: 0.88rem; margin: 10px 0 0; font-variant-numeric: tabular-nums; }
+
+.controls { display: flex; flex-direction: column; gap: 10px; }
+fieldset { border: 1px solid var(--line); border-radius: 8px; margin: 0; padding: 8px 12px 10px; display: flex; flex-direction: column; gap: 8px; }
+fieldset:disabled { opacity: 0.5; }
+legend { padding: 0 4px; font-weight: 600; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.row span { display: flex; flex-direction: column; line-height: 1.25; }
+.row small { color: var(--muted); font-size: 0.78rem; }
+input[type="number"], select {
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 8px;
+}
+input[type="number"] { width: 6.5em; text-align: right; font-variant-numeric: tabular-nums; }
+input[aria-invalid="true"] { border-color: var(--error); }
+select { min-width: 0; max-width: 60%; }
+.note, .hint { color: var(--muted); font-size: 0.85rem; margin: 0; }
+details { border-top: 1px solid var(--line); padding-top: 8px; }
+details[open] { display: flex; flex-direction: column; gap: 8px; }
+summary { cursor: pointer; font-weight: 600; }
+.errors { margin: 0; padding: 0; list-style: none; }
+.errors li { background: var(--error-bg); color: var(--error); border-radius: 6px; padding: 6px 10px; margin-bottom: 6px; font-size: 0.9rem; }
+button { font: inherit; cursor: pointer; }
+.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 600;
+}
+.primary:disabled { opacity: 0.45; cursor: not-allowed; }
+.link { background: none; border: 0; padding: 0; color: var(--accent); text-align: left; text-decoration: underline; }

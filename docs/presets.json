@@ -1,0 +1,35 @@
+{
+  "_comment": "Final fits from the README (Rail fit test section). Values not listed use the geometry.js defaults. All use the 32.4 mm hook tip gap and a 6 mm inner leg.",
+  "presets": [
+    {
+      "id": "10g",
+      "name": "Aqueon 10 gal",
+      "params": { "rimGap": 8.2, "hookLeg": 6, "tabDown": 25, "tabOut": 3 },
+      "note": "Final: gap 8.2, catch tab 25 mm down. Snug grab on the rim."
+    },
+    {
+      "id": "20g",
+      "name": "Aqueon 20 gal",
+      "params": { "rimGap": 11.4, "hookLeg": 6, "tabDown": 31.4, "tabOut": 3 },
+      "note": "Final: gap 11.4, catch tab 31.4 mm down."
+    },
+    {
+      "id": "40b",
+      "name": "Aqueon 40 breeder",
+      "params": { "rimGap": 13.6, "hookLeg": 6, "tabDown": 38.2, "tabOut": 3 },
+      "note": "Final: gap 13.6, catch tab 38.2 mm down. The tab sits below the rail, so the back web extends to carry it."
+    },
+    {
+      "id": "55g",
+      "name": "Aqueon 55 gal",
+      "params": { "rimGap": 13.8, "hookLeg": 6 },
+      "note": "Final gap 13.8. No catch tab yet: the rim height hasn't been measured."
+    },
+    {
+      "id": "60b",
+      "name": "Aqueon 60 breeder",
+      "params": { "rimGap": 25.4, "hookLeg": 6 },
+      "note": "Final gap 25.4 (rim calipers at 25.1). No catch tab yet: the rim height hasn't been measured."
+    }
+  ]
+}
