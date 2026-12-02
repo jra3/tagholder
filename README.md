@@ -4,6 +4,24 @@
 
 Reference material for designing a holder around the SOLUM Newton PRO 2.6" electronic shelf label, model **EL026F6W4A**.
 
+## How the design came together
+
+The goal was a printed clip that hangs one of these e-paper tags on the rim of an Aqueon aquarium, so each tank gets its own live label. No holder like that exists, and nobody publishes a 3D model of this tag, so the design had to be built up from the datasheet, from how stores already mount these tags, and from a lot of 20 mm test prints.
+
+**Starting from the datasheet.** SOLUM's Newton PRO datasheet has a dimensioned drawing of the 2.6" tag (Figure 6, page 14). The useful part is the back. The rear body is narrower than the face and has a lip along the top and bottom edges, 33.9 mm apart overall. Everything in this design hangs off those two numbers: the 33.9 mm lip height and the 1.7 mm lip depth. The drawing leaves out corner radii, the exact undercut and draft, so the fit had to be found by printing rather than by trusting the drawing.
+
+**Looking at how stores mount them.** In a store these tags clip onto a shelf-edge rail by those rear lips. Commercial holders built for SoluM tags (the Hiplastics range, the e-shelf-labels.com mount catalog and Ovelar's Newton accessories) all grab the tag that way, and none of them publish CAD. Community models on Printables and elsewhere are for older or bigger SOLUM tags (GR26, 2.9") and don't fit this case. So the holder copies the shelf-rail idea: a short rail whose hooks snap over the tag's rear lips, the way the shelf rail does.
+
+**Getting the snap right.** `tools/rail_stl.py` draws the rail's cross-section from a handful of parameters and extrudes it. Three rails were printed with hook tips 32.4, 32.9 and 33.4 mm apart. The tightest, 32.4, held best: 0.75 mm of interference per side against the 33.9 mm lips. It has been the default since.
+
+**Hanging it on a tank.** Aqueon doesn't publish rim dimensions either. The first guess, an 11.4 mm gap, came from measuring two Printables parts sold as fitting Aqueon rims, plus forum reports of the trim width. One of those parts steps down about 7 mm on the inside, which looks like the lid ledge, so the inner leg stays at 6 mm to clear it. After that it was calipers and test segments, each with its gap engraved on top, printed three to five at a time per tank size until one fit. Some guesses were close (the 20 gal took 11.4 on the first try). Others weren't: the 10 gal rim turned out to be 8.2 mm, far from the 11.4 starting point.
+
+**Stopping it from swinging off.** A hook alone lets the tag tip away from the glass. A small tab on the back of the rail fixes that by catching under the rim's bottom edge. Its depth had to be tuned per tank, often in 0.2 to 1 mm steps: 27 mm on the 10 gal was loose and 25 was snug; on the 20 gal, 31 wouldn't go on and 32 was loose, so 31.2 to 31.8 split the difference and 31.4 won. The 40 breeder broke the pattern. Its rim is 38.1 mm tall, and tabs set a little above that, as on the 10 gal, were all too high to catch. The winning tab sits at 38.2 mm, below the bottom of the rail, so the script grew an option to extend the back web downward to carry it.
+
+**Finals.** The tested parts carried engraved numbers so they could be told apart. The finals have none, and they come straight from the script: 10 gal (gap 8.2, tab 25), 20 gal (11.4, tab 31.4), 40 breeder (13.6, tab 38.2), 55 gal (13.8) and 60 breeder (25.4). The 55 and 60 don't have tabs yet because their rim heights haven't been measured. The fit-test log below has every round.
+
+**The web page.** To let anyone make one without Python or CAD, `docs/` ports the script's geometry to plain JavaScript. It draws the same cross-section as you type and builds the STL in the browser. `tools/check_web_port.mjs` runs the Python script for every preset and a set of edge cases, and confirms that the JavaScript produces the same outline and the same triangles.
+
 ## The tag
 
 - SOLUM Newton PRO 2.6", BWRY (black/white/red/yellow e-paper), white housing
