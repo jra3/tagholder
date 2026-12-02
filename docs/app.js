@@ -4,7 +4,6 @@ const $ = (id) => document.getElementById(id);
 const form = $('form');
 const inputs = [...form.querySelectorAll('input[data-k]')];
 const presetSel = $('preset');
-const useHook = $('useHook');
 const useTab = $('useTab');
 const SVG_NS = 'http://www.w3.org/2000/svg';
 
@@ -14,7 +13,7 @@ const FIELD_DEFAULTS = { ...DEFAULTS, rimGap: 12, hookLeg: 6, tabDown: 30, tabOu
 let presets = [];
 
 function setFields(params) {
-  // A null rimGap/tabDown means "feature off": untick it but keep a sensible
+  // A null tabDown means "no tab": untick it but keep a sensible
   // number in the field. A null tabT means "same as hook thickness" (blank).
   const v = { ...FIELD_DEFAULTS };
   for (const [k, x] of Object.entries(params)) if (x != null || k === 'tabT') v[k] = x;
@@ -22,7 +21,6 @@ function setFields(params) {
     const x = v[el.dataset.k];
     el.value = x == null ? '' : String(x);
   }
-  useHook.checked = params.rimGap != null;
   useTab.checked = params.tabDown != null;
 }
 
@@ -34,7 +32,6 @@ function readParams() {
     const s = el.value.trim();
     p[k] = s === '' ? (el.hasAttribute('data-optional') ? null : NaN) : Number(s);
   }
-  if (!useHook.checked) { p.rimGap = null; p.tabDown = null; }
   if (!useTab.checked) p.tabDown = null;
   return p;
 }
@@ -50,8 +47,7 @@ function matchPreset(p) {
 function filename(p, preset) {
   const parts = ['holder'];
   if (preset) parts.push(preset.id);
-  if (p.rimGap != null) parts.push(`gap${round(p.rimGap, 2)}`);
-  else parts.push(`rail_tips${round(p.hookTipGap, 2)}`);
+  parts.push(`gap${round(p.rimGap, 2)}`);
   if (p.tabDown != null) parts.push(`tab${round(p.tabDown, 2)}`);
   if (p.segLen !== 20) parts.push(`L${round(p.segLen, 1)}`);
   return parts.join('_') + '.stl';
@@ -126,7 +122,6 @@ function writeHash(p, preset) {
     for (const k of Object.keys(DEFAULTS)) {
       if (!same(p[k], DEFAULTS[k]) && !(p[k] == null)) q.set(k, String(p[k]));
     }
-    if (p.rimGap == null) q.set('rimGap', 'none');
   }
   history.replaceState(null, '', '#' + q.toString());
 }
@@ -140,15 +135,12 @@ function readHash() {
   if ([...q.keys()].length === 0) return null;
   const params = {};
   for (const k of Object.keys(DEFAULTS)) if (q.has(k)) params[k] = q.get(k) === 'none' ? null : Number(q.get(k));
-  if (!q.has('rimGap')) params.rimGap = null;
+  if (params.rimGap == null) params.rimGap = FIELD_DEFAULTS.rimGap;
   return { params, preset: null };
 }
 
 function update() {
   const p = readParams();
-  const hookSet = useHook.closest('fieldset');
-  hookSet.querySelectorAll('input[data-k]').forEach((e) => { e.disabled = !useHook.checked; });
-  $('tabSet').disabled = !useHook.checked;
   $('tabSet').querySelectorAll('input[data-k]').forEach((e) => { e.disabled = !useTab.checked; });
 
   const preset = matchPreset(p);
